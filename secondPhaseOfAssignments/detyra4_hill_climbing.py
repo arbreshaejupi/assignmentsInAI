@@ -69,15 +69,18 @@ def perturb(order, rnd, k):
     return new
 
 
-def hill_climbing(start, adj, archive, rnd, deadline, patience=1500):
+def hill_climbing(start, adj, archive, rnd, deadline, patience=1500, max_restarts=3):
+    """Ndalet vetë kur pas `max_restarts` rifillimeve radhazi zgjidhja më e mirë
+    nuk përmirësohet më (konvergjencë), ose kur kalon `deadline` (nëse jepet)."""
     cur = list(start)
     W, cur_hv = evaluate(cur, adj)
     archive.update(cur, W)
     best, best_hv = cur, cur_hv
     stuck = iters = restarts = 0
+    restarts_since_best = 0
     last_print = time.time()
 
-    while time.time() < deadline:
+    while time.time() < deadline and restarts_since_best < max_restarts:
         cand = neighbour(cur, rnd)
         W, hv = evaluate(cand, adj)
         archive.update(cand, W)
@@ -85,12 +88,14 @@ def hill_climbing(start, adj, archive, rnd, deadline, patience=1500):
         if hv >= cur_hv:                      # pranojmë vetëm jo-përkeqësim
             stuck = 0 if hv > cur_hv else stuck + 1
             cur, cur_hv = cand, hv
-            if hv > best_hv:
+            if hv > best_hv + 1e-7:
                 best, best_hv = cand, hv
+                restarts_since_best = 0
         else:
             stuck += 1
         if stuck >= patience:                 # ngecëm në maksimum lokal -> rifillo
             restarts += 1
+            restarts_since_best += 1
             cur = perturb(best, rnd, k=10)
             _, cur_hv = evaluate(cur, adj)
             stuck = 0
@@ -103,6 +108,10 @@ def hill_climbing(start, adj, archive, rnd, deadline, patience=1500):
 def main():
     ap = base_args(argparse.ArgumentParser(description="Torso me Hill Climbing"))
     ap.add_argument("--init", choices=["greedy", "random"], default="greedy")
+    ap.add_argument("--patience", type=int, default=1500,
+                    help="hapa pa përmirësim para një rifillimi")
+    ap.add_argument("--max-restarts", type=int, default=3,
+                    help="ndalo pas kaq rifillimeve radhazi pa përmirësim")
     args = ap.parse_args()
     problem = problem_name(args)
 
@@ -120,10 +129,14 @@ def main():
     _, hv0 = evaluate(start, adj)
     print(f"Zgjidhja fillestare ({args.init}): HV={hv0:.5f}")
 
-    best, best_hv, iters, restarts = hill_climbing(start, adj, archive, rnd,
-                                                   t_start + args.time)
+    deadline = t_start + args.time if args.time else float("inf")
+    best, best_hv, iters, restarts = hill_climbing(start, adj, archive, rnd, deadline,
+                                                   args.patience, args.max_restarts)
+    elapsed = time.time() - t_start
+    reason = "kufiri i kohës" if time.time() >= deadline else "konvergjoi (s'ka më përmirësim)"
     print(f"Hill Climbing: {iters} iteracione, {restarts} rifillime, "
           f"HV {hv0:.5f} -> {best_hv:.5f}  (arkivi: {archive.hv():.5f})")
+    print(f"U ndal sepse: {reason}.  Koha e ekzekutimit: {elapsed:.1f} s ({elapsed / 60:.1f} min)")
 
     report_and_save(archive, adj, problem,
                     args.out or f"submission_hc_{problem}.json", t_start)
