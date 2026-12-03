@@ -105,6 +105,31 @@ def hypervolume(points, n):
     return hv / (n * WIDTH_CAP)
 
 
+# Pika e referimit për gjerësinë te score-i zyrtar.
+# None -> përdoret n (numri i nyjeve): ref = (0, n). Ndryshohet me --ref-width.
+REF_WIDTH = None
+
+
+def pygmo_score(points, n, ref_w=None):
+    """Score sipas konventës së pygmo/ESA (gjithçka minimizohet):
+         f1 = -(n - t)   -> -madhësia e torsos
+         f2 = w          -> gjerësia
+       pika e referimit = (0, ref_w).  Score = -HV (pa normalizim),
+       pra NEGATIV, dhe sa më i vogël (më negativ) aq më mirë."""
+    if ref_w is None:
+        ref_w = REF_WIDTH if REF_WIDTH is not None else n
+    nd, best_w = [], ref_w
+    for t, w in sorted(points):
+        if w < best_w:
+            nd.append((t, w))
+            best_w = w
+    hv = 0
+    for k, (t, w) in enumerate(nd):
+        t_next = nd[k + 1][0] if k + 1 < len(nd) else n
+        hv += (t_next - t) * (ref_w - w)
+    return -hv
+
+
 def evaluate(order, adj):
     """Kthen (W, hv) për një permutacion."""
     W = front_from_outdeg(outdegrees(order, adj))
@@ -150,10 +175,13 @@ class Archive:
 def report_and_save(archive, adj, problem, out_path, t_start):
     n = archive.n
     chosen = archive.select(20)
-    print(f"\nFronti final (≤20 pika), HV={hypervolume(chosen, n):.5f}:")
-    print(f"{'t':>6} {'madhësia':>9} {'gjerësia':>9}")
+    print(f"\nFronti final (≤20 pika), HV i normalizuar={hypervolume(chosen, n):.5f}")
+    print(f"Score (pygmo/ESA) = -HV = {pygmo_score(chosen, n)}   "
+          f"[objektivat: f1 = -madhësia, f2 = gjerësia; "
+          f"ref = (0, {REF_WIDTH if REF_WIDTH is not None else n})]")
+    print(f"{'t':>6} {'madhësia':>9} {'gjerësia':>9} {'f1=-madh.':>10}")
     for t, w in chosen:
-        print(f"{t:6d} {n - t:9d} {w:9d}")
+        print(f"{t:6d} {n - t:9d} {w:9d} {-(n - t):10d}")
 
     vectors = []
     for t, w in chosen:                     # verifikim i pavarur
@@ -172,14 +200,20 @@ def report_and_save(archive, adj, problem, out_path, t_start):
 def base_args(parser):
     parser.add_argument("graph", nargs="?", default="easy",
                         help="easy / medium / hard ose shtegu te një file .gr (default: easy)")
-    parser.add_argument("--time", type=float, default=60, help="kohëzgjatja në sekonda")
+    parser.add_argument("--time", type=float, default=None,
+                        help="kufi kohe në sekonda (opsional). Pa të, algoritmi ndalet vetë "
+                             "kur nuk përmirësohet më (konvergjencë)")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--problem", default=None, help="id e problemit për submission")
     parser.add_argument("--out", default=None)
+    parser.add_argument("--ref-width", type=int, default=None,
+                        help="gjerësia e pikës së referimit për score-in -HV (default: n, numri i nyjeve)")
     return parser
 
 
 def problem_name(args):
+    global REF_WIDTH
+    REF_WIDTH = args.ref_width            # pika e referimit për score-in final
     if args.problem:
         return args.problem
     stem = os.path.splitext(os.path.basename(args.graph))[0]

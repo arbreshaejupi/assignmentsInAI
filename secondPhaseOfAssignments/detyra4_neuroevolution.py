@@ -96,7 +96,10 @@ class Constructor:
 # ---------------------------------------------------------------------------
 # Algoritmi gjenetik mbi peshat
 # ---------------------------------------------------------------------------
-def neuroevolution(n, adj, archive, rnd, deadline, pop_size=12, elite=3, sigma=0.3):
+def neuroevolution(n, adj, archive, rnd, deadline, pop_size=12, elite=3, sigma=0.3,
+                   patience=10):
+    """Ndalet vetë kur `patience` gjenerata radhazi nuk e përmirësojnë rrjetin
+    më të mirë (konvergjencë), ose kur kalon `deadline` (nëse jepet)."""
     cons = Constructor(n, adj)
 
     def fitness(w):
@@ -106,6 +109,12 @@ def neuroevolution(n, adj, archive, rnd, deadline, pop_size=12, elite=3, sigma=0
         return hv
 
     population = [[rnd.gauss(0, 1) for _ in range(N_WEIGHTS)] for _ in range(pop_size)]
+    # "Seeding": një individ është rregulli min-degree (nota = tanh(shkalla aktuale)).
+    # Kështu evolucioni nis të paktën aq mirë sa heuristika greedy.
+    seed_w = [0.0] * N_WEIGHTS
+    seed_w[0] = 1.0                          # W1[0][0]: neuroni 0 sheh x1 (shkallën)
+    seed_w[N_IN * N_HID + N_HID] = 1.0       # W2[0]: dalja = tanh(x1)
+    population[0] = seed_w
     scored = []
     for w in population:
         if time.time() > deadline and scored:
@@ -117,8 +126,10 @@ def neuroevolution(n, adj, archive, rnd, deadline, pop_size=12, elite=3, sigma=0
 
     gen = 0
     history = [scored[0][0]]
-    while time.time() < deadline:
+    no_improve = 0
+    while time.time() < deadline and no_improve < patience:
         gen += 1
+        prev_best = scored[0][0]
         parents = scored[:elite]                          # elitizëm
         children = []
         while len(children) < pop_size - elite:
@@ -134,8 +145,9 @@ def neuroevolution(n, adj, archive, rnd, deadline, pop_size=12, elite=3, sigma=0
             new_scored.append((fitness(w), w))
         scored = sorted(new_scored, key=lambda s: -s[0])
         history.append(scored[0][0])
+        no_improve = 0 if scored[0][0] > prev_best + 1e-7 else no_improve + 1
         print(f"  gjenerata {gen:3d}: HV më i mirë={scored[0][0]:.5f}  mesatarja="
-              f"{sum(s[0] for s in scored) / len(scored):.5f}")
+              f"{sum(s[0] for s in scored) / len(scored):.5f}  pa përmirësim={no_improve}/{patience}")
     return scored[0], gen, history
 
 
@@ -144,6 +156,8 @@ def main():
     ap.add_argument("--pop", type=int, default=12, help="madhësia e popullatës")
     ap.add_argument("--elite", type=int, default=3)
     ap.add_argument("--sigma", type=float, default=0.3, help="forca e mutacionit")
+    ap.add_argument("--patience", type=int, default=10,
+                    help="ndalo pas kaq gjeneratave radhazi pa përmirësim")
     args = ap.parse_args()
     problem = problem_name(args)
 
@@ -154,10 +168,14 @@ def main():
     t_start = time.time()
     archive = Archive(n)
 
-    (best_hv, best_w), gens, _ = neuroevolution(n, adj, archive, rnd, t_start + args.time,
-                                                args.pop, args.elite, args.sigma)
+    deadline = t_start + args.time if args.time else float("inf")
+    (best_hv, best_w), gens, _ = neuroevolution(n, adj, archive, rnd, deadline,
+                                                args.pop, args.elite, args.sigma, args.patience)
+    elapsed = time.time() - t_start
+    reason = "kufiri i kohës" if time.time() >= deadline else "konvergjoi (s'ka më përmirësim)"
     print(f"Neuroevolucioni: {gens} gjenerata, HV i rrjetit më të mirë={best_hv:.5f}  "
           f"(arkivi: {archive.hv():.5f})")
+    print(f"U ndal sepse: {reason}.  Koha e ekzekutimit: {elapsed:.1f} s ({elapsed / 60:.1f} min)")
     print("Peshat e rrjetit më të mirë:", [round(x, 3) for x in best_w])
 
     report_and_save(archive, adj, problem,
