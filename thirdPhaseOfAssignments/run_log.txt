@@ -1,0 +1,90 @@
+
+. . . . . . . .
+. . . . . p k .
+. . . . . . p .
+. . . q . . . .
+. . . P . . . .
+. . . . . Q . .
+. . . . . P K .
+. . . . . . . .
+FEN: 8/5pk1/6p1/3q4/3P4/5Q2/5PK1/8 w - - 0 1
+  [White to Move] depth 1 MiniMax                ->   Qxd5 score    956  nodes         9         0.5 ms
+  [White to Move] depth 1 Alpha-Beta             ->   Qxd5 score    956  nodes         9         0.4 ms
+  [White to Move] depth 1 Alpha-Beta + Ordering  ->   Qxd5 score    956  nodes         9         0.4 ms
+  [White to Move] depth 2 MiniMax                ->   Qxd5 score    961  nodes       214         8.7 ms
+  [White to Move] depth 2 Alpha-Beta             ->   Qxd5 score    961  nodes        25         0.8 ms
+  [White to Move] depth 2 Alpha-Beta + Ordering  ->   Qxd5 score    961  nodes        25         1.5 ms
+  [White to Move] depth 3 MiniMax                ->   Qxd5 score   1006  nodes     4,547       189.2 ms
+  [White to Move] depth 3 Alpha-Beta             ->   Qxd5 score   1006  nodes       306        11.8 ms
+  [White to Move] depth 3 Alpha-Beta + Ordering  ->   Qxd5 score   1006  nodes       175         8.0 ms
+  [White to Move] depth 4 MiniMax                ->   Qxd5 score    995  nodes   109,986     4,568.3 ms
+  [White to Move] depth 4 Alpha-Beta             ->   Qxd5 score    995  nodes       708        21.8 ms
+  [White to Move] depth 4 Alpha-Beta + Ordering  ->   Qxd5 score    995  nodes       390        16.5 ms
+  [White to Move] depth 5 MiniMax                ->   Qxd5 score   1089  nodes 2,373,529    98,669.2 ms
+  [White to Move] depth 5 Alpha-Beta             ->   Qxd5 score   1089  nodes    10,999       427.9 ms
+  [White to Move] depth 5 Alpha-Beta + Ordering  ->   Qxd5 score   1089  nodes     5,597       237.7 ms
+
+=== White to Move ===
+Depth | Algorithm              |      Nodes |   Time (ms) |   Best |  Score | PV
+--------------------------------------------------------------------------------------------------------------
+    1 | MiniMax                |          9 |         0.5 |   Qxd5 |    956 | 1. Qxd5
+    1 | Alpha-Beta             |          9 |         0.4 |   Qxd5 |    956 | 1. Qxd5
+    1 | Alpha-Beta + Ordering  |          9 |         0.4 |   Qxd5 |    956 | 1. Qxd5
+    2 | MiniMax                |        214 |         8.7 |   Qxd5 |    961 | 1. Qxd5 Kh7
+    2 | Alpha-Beta             |         25 |         0.8 |   Qxd5 |    961 | 1. Qxd5 Kh7
+    2 | Alpha-Beta + Ordering  |         25 |         1.5 |   Qxd5 |    961 | 1. Qxd5 Kh7
+    3 | MiniMax                |      4,547 |       189.2 |   Qxd5 |   1006 | 1. Qxd5 f6 2. Kf3
+    3 | Alpha-Beta             |        306 |        11.8 |   Qxd5 |   1006 | 1. Qxd5 f6 2. Kf3
+    3 | Alpha-Beta + Ordering  |        175 |         8.0 |   Qxd5 |   1006 | 1. Qxd5 f6 2. Kf3
+    4 | MiniMax                |    109,986 |     4,568.3 |   Qxd5 |    995 | 1. Qxd5 Kg8 2. Kf3 Kh7
+    4 | Alpha-Beta             |        708 |        21.8 |   Qxd5 |    995 | 1. Qxd5 Kg8 2. Kf3 Kh7
+    4 | Alpha-Beta + Ordering  |        390 |        16.5 |   Qxd5 |    995 | 1. Qxd5 Kg8 2. Kf3 Kh7
+    5 | MiniMax                |  2,373,529 |    98,669.2 |   Qxd5 |   1089 | 1. Qxd5 f6 2. Qe6 Kh7 3. Qxf6
+    5 | Alpha-Beta             |     10,999 |       427.9 |   Qxd5 |   1089 | 1. Qxd5 f6 2. Qe6 Kh7 3. Qxf6
+    5 | Alpha-Beta + Ordering  |      5,597 |       237.7 |   Qxd5 |   1089 | 1. Qxd5 f6 2. Qe6 Kh7 3. Qxf6
+
+. . . . . . . .
+. . . . . p k .
+. . . . . . p .
+. . . q . . . .
+. . . P . . . .
+. . . . . Q . .
+. . . . . P K .
+. . . . . . . .
+FEN: 8/5pk1/6p1/3q4/3P4/5Q2/5PK1/8 b - - 0 1
+  [Black to Move] depth 1 MiniMax                ->  Qxf3+ score   -960  nodes        29         1.3 ms
+  [Black to Move] depth 1 Alpha-Beta             ->  Qxf3+ score   -960  nodes        29         1.3 ms
+  [Black to Move] depth 1 Alpha-Beta + Ordering  ->  Qxf3+ score   -960  nodes        29         1.4 ms
+  [Black to Move] depth 2 MiniMax                ->   Qg5+ score     20  nodes       508        21.7 ms
+  [Black to Move] depth 2 Alpha-Beta             ->   Qg5+ score     20  nodes       200         8.2 ms
+  [Black to Move] depth 2 Alpha-Beta + Ordering  ->   Qg5+ score     20  nodes        90         4.6 ms
+  [Black to Move] depth 3 MiniMax                ->   Qxd4 score   -248  nodes    12,720       541.3 ms
+  [Black to Move] depth 3 Alpha-Beta             ->   Qxd4 score   -248  nodes     3,624       154.8 ms
+  [Black to Move] depth 3 Alpha-Beta + Ordering  ->   Qxd4 score   -248  nodes       692        32.4 ms
+  [Black to Move] depth 4 MiniMax                ->   Qxd4 score    -93  nodes   289,748    12,164.6 ms
+  [Black to Move] depth 4 Alpha-Beta             ->   Qxd4 score    -93  nodes    16,028       648.1 ms
+  [Black to Move] depth 4 Alpha-Beta + Ordering  ->   Qxd4 score    -93  nodes     1,904       109.5 ms
+  [Black to Move] depth 5 MiniMax                ->   Qxd4 score   -248  nodes 6,938,728   290,981.0 ms
+  [Black to Move] depth 5 Alpha-Beta             ->   Qxd4 score   -248  nodes   225,655     9,399.1 ms
+  [Black to Move] depth 5 Alpha-Beta + Ordering  ->   Qxd4 score   -248  nodes    15,991       766.6 ms
+
+=== Black to Move ===
+Depth | Algorithm              |      Nodes |   Time (ms) |   Best |  Score | PV
+--------------------------------------------------------------------------------------------------------------
+    1 | MiniMax                |         29 |         1.3 |  Qxf3+ |   -960 | 1... Qxf3+
+    1 | Alpha-Beta             |         29 |         1.3 |  Qxf3+ |   -960 | 1... Qxf3+
+    1 | Alpha-Beta + Ordering  |         29 |         1.4 |  Qxf3+ |   -960 | 1... Qxf3+
+    2 | MiniMax                |        508 |        21.7 |   Qg5+ |     20 | 1... Qg5+ 2. Kf1
+    2 | Alpha-Beta             |        200 |         8.2 |   Qg5+ |     20 | 1... Qg5+ 2. Kf1
+    2 | Alpha-Beta + Ordering  |         90 |         4.6 |   Qg5+ |     20 | 1... Qg5+ 2. Kf1
+    3 | MiniMax                |     12,720 |       541.3 |   Qxd4 |   -248 | 1... Qxd4 2. Kh1 Qxf2
+    3 | Alpha-Beta             |      3,624 |       154.8 |   Qxd4 |   -248 | 1... Qxd4 2. Kh1 Qxf2
+    3 | Alpha-Beta + Ordering  |        692 |        32.4 |   Qxd4 |   -248 | 1... Qxd4 2. Kh1 Qxf2
+    4 | MiniMax                |    289,748 |    12,164.6 |   Qxd4 |    -93 | 1... Qxd4 2. Kg1 Qa1+ 3. Kh2
+    4 | Alpha-Beta             |     16,028 |       648.1 |   Qxd4 |    -93 | 1... Qxd4 2. Kg1 Qa1+ 3. Kh2
+    4 | Alpha-Beta + Ordering  |      1,904 |       109.5 |   Qxd4 |    -93 | 1... Qxd4 2. Kg1 Qa1+ 3. Kh2
+    5 | MiniMax                |  6,938,728 |   290,981.0 |   Qxd4 |   -248 | 1... Qxd4 2. Kh3 Qd2 3. Kg4 Qxf2
+    5 | Alpha-Beta             |    225,655 |     9,399.1 |   Qxd4 |   -248 | 1... Qxd4 2. Kh3 Qd2 3. Kg4 Qxf2
+    5 | Alpha-Beta + Ordering  |     15,991 |       766.6 |   Qxd4 |   -248 | 1... Qxd4 2. Kh3 Qd2 3. Kg4 Qxf2
+
+Rezultatet u ruajtën në results.json

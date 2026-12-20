@@ -1,0 +1,451 @@
+{
+  "fen": "8/5pk1/6p1/3q4/3P4/5Q2/5PK1/8 w - - 0 1",
+  "python": "3.14.3",
+  "machine": "arm64",
+  "scenarios": {
+    "White to Move": {
+      "fen": "8/5pk1/6p1/3q4/3P4/5Q2/5PK1/8 w - - 0 1",
+      "evaluation": {
+        "white": {
+          "material": 1100,
+          "position": 21,
+          "king_safety": -38,
+          "mobility": 17,
+          "pawn_structure": 1
+        },
+        "black": {
+          "material": 1100,
+          "position": -4,
+          "king_safety": -29,
+          "mobility": 20,
+          "pawn_structure": 0
+        },
+        "phase": 8,
+        "tempo": 10,
+        "total": 24
+      },
+      "results": [
+        {
+          "algorithm": "MiniMax",
+          "depth": 1,
+          "side_to_move": "White",
+          "best_move": "Qxd5",
+          "best_move_uci": "f3d5",
+          "score": 956,
+          "nodes": 9,
+          "leaves": 8,
+          "cutoffs": 0,
+          "time_ms": 0.53,
+          "pv": [
+            "1. Qxd5"
+          ]
+        },
+        {
+          "algorithm": "Alpha-Beta",
+          "depth": 1,
+          "side_to_move": "White",
+          "best_move": "Qxd5",
+          "best_move_uci": "f3d5",
+          "score": 956,
+          "nodes": 9,
+          "leaves": 8,
+          "cutoffs": 0,
+          "time_ms": 0.41,
+          "pv": [
+            "1. Qxd5"
+          ]
+        },
+        {
+          "algorithm": "Alpha-Beta + Ordering",
+          "depth": 1,
+          "side_to_move": "White",
+          "best_move": "Qxd5",
+          "best_move_uci": "f3d5",
+          "score": 956,
+          "nodes": 9,
+          "leaves": 8,
+          "cutoffs": 0,
+          "time_ms": 0.42,
+          "pv": [
+            "1. Qxd5"
+          ]
+        },
+        {
+          "algorithm": "MiniMax",
+          "depth": 2,
+          "side_to_move": "White",
+          "best_move": "Qxd5",
+          "best_move_uci": "f3d5",
+          "score": 961,
+          "nodes": 214,
+          "leaves": 205,
+          "cutoffs": 0,
+          "time_ms": 9.62,
+          "pv": [
+            "1. Qxd5",
+            "Kh7"
+          ]
+        },
+        {
+          "algorithm": "Alpha-Beta",
+          "depth": 2,
+          "side_to_move": "White",
+          "best_move": "Qxd5",
+          "best_move_uci": "f3d5",
+          "score": 961,
+          "nodes": 25,
+          "leaves": 16,
+          "cutoffs": 7,
+          "time_ms": 0.99,
+          "pv": [
+            "1. Qxd5",
+            "Kh7"
+          ]
+        },
+        {
+          "algorithm": "Alpha-Beta + Ordering",
+          "depth": 2,
+          "side_to_move": "White",
+          "best_move": "Qxd5",
+          "best_move_uci": "f3d5",
+          "score": 961,
+          "nodes": 25,
+          "leaves": 16,
+          "cutoffs": 7,
+          "time_ms": 1.65,
+          "pv": [
+            "1. Qxd5",
+            "Kh7"
+          ]
+        },
+        {
+          "algorithm": "MiniMax",
+          "depth": 3,
+          "side_to_move": "White",
+          "best_move": "Qxd5",
+          "best_move_uci": "f3d5",
+          "score": 1006,
+          "nodes": 4547,
+          "leaves": 4333,
+          "cutoffs": 0,
+          "time_ms": 181.13,
+          "pv": [
+            "1. Qxd5",
+            "f6",
+            "2. Kf3"
+          ]
+        },
+        {
+          "algorithm": "Alpha-Beta",
+          "depth": 3,
+          "side_to_move": "White",
+          "best_move": "Qxd5",
+          "best_move_uci": "f3d5",
+          "score": 1006,
+          "nodes": 306,
+          "leaves": 281,
+          "cutoffs": 12,
+          "time_ms": 12.06,
+          "pv": [
+            "1. Qxd5",
+            "f6",
+            "2. Kf3"
+          ]
+        },
+        {
+          "algorithm": "Alpha-Beta + Ordering",
+          "depth": 3,
+          "side_to_move": "White",
+          "best_move": "Qxd5",
+          "best_move_uci": "f3d5",
+          "score": 1006,
+          "nodes": 175,
+          "leaves": 150,
+          "cutoffs": 12,
+          "time_ms": 8.67,
+          "pv": [
+            "1. Qxd5",
+            "f6",
+            "2. Kf3"
+          ]
+        },
+        {
+          "algorithm": "MiniMax",
+          "depth": 4,
+          "side_to_move": "White",
+          "best_move": "Qxd5",
+          "best_move_uci": "f3d5",
+          "score": 995,
+          "nodes": 109986,
+          "leaves": 105440,
+          "cutoffs": 0,
+          "time_ms": 4535.72,
+          "pv": [
+            "1. Qxd5",
+            "Kg8",
+            "2. Kf3",
+            "Kh7"
+          ]
+        },
+        {
+          "algorithm": "Alpha-Beta",
+          "depth": 4,
+          "side_to_move": "White",
+          "best_move": "Qxd5",
+          "best_move_uci": "f3d5",
+          "score": 995,
+          "nodes": 708,
+          "leaves": 416,
+          "cutoffs": 255,
+          "time_ms": 22.29,
+          "pv": [
+            "1. Qxd5",
+            "Kg8",
+            "2. Kf3",
+            "Kh7"
+          ]
+        },
+        {
+          "algorithm": "Alpha-Beta + Ordering",
+          "depth": 4,
+          "side_to_move": "White",
+          "best_move": "Qxd5",
+          "best_move_uci": "f3d5",
+          "score": 995,
+          "nodes": 390,
+          "leaves": 227,
+          "cutoffs": 129,
+          "time_ms": 17.19,
+          "pv": [
+            "1. Qxd5",
+            "Kg8",
+            "2. Kf3",
+            "Kh7"
+          ]
+        }
+      ]
+    },
+    "Black to Move": {
+      "fen": "8/5pk1/6p1/3q4/3P4/5Q2/5PK1/8 b - - 0 1",
+      "evaluation": {
+        "white": {
+          "material": 1100,
+          "position": 21,
+          "king_safety": -38,
+          "mobility": 17,
+          "pawn_structure": 1
+        },
+        "black": {
+          "material": 1100,
+          "position": -4,
+          "king_safety": -29,
+          "mobility": 20,
+          "pawn_structure": 0
+        },
+        "phase": 8,
+        "tempo": -10,
+        "total": 4
+      },
+      "results": [
+        {
+          "algorithm": "MiniMax",
+          "depth": 1,
+          "side_to_move": "Black",
+          "best_move": "Qxf3+",
+          "best_move_uci": "d5f3",
+          "score": -960,
+          "nodes": 29,
+          "leaves": 28,
+          "cutoffs": 0,
+          "time_ms": 1.26,
+          "pv": [
+            "1... Qxf3+"
+          ]
+        },
+        {
+          "algorithm": "Alpha-Beta",
+          "depth": 1,
+          "side_to_move": "Black",
+          "best_move": "Qxf3+",
+          "best_move_uci": "d5f3",
+          "score": -960,
+          "nodes": 29,
+          "leaves": 28,
+          "cutoffs": 0,
+          "time_ms": 1.23,
+          "pv": [
+            "1... Qxf3+"
+          ]
+        },
+        {
+          "algorithm": "Alpha-Beta + Ordering",
+          "depth": 1,
+          "side_to_move": "Black",
+          "best_move": "Qxf3+",
+          "best_move_uci": "d5f3",
+          "score": -960,
+          "nodes": 29,
+          "leaves": 28,
+          "cutoffs": 0,
+          "time_ms": 1.37,
+          "pv": [
+            "1... Qxf3+"
+          ]
+        },
+        {
+          "algorithm": "MiniMax",
+          "depth": 2,
+          "side_to_move": "Black",
+          "best_move": "Qg5+",
+          "best_move_uci": "d5g5",
+          "score": 20,
+          "nodes": 508,
+          "leaves": 479,
+          "cutoffs": 0,
+          "time_ms": 21.66,
+          "pv": [
+            "1... Qg5+",
+            "2. Kf1"
+          ]
+        },
+        {
+          "algorithm": "Alpha-Beta",
+          "depth": 2,
+          "side_to_move": "Black",
+          "best_move": "Qg5+",
+          "best_move_uci": "d5g5",
+          "score": 20,
+          "nodes": 200,
+          "leaves": 171,
+          "cutoffs": 20,
+          "time_ms": 8.29,
+          "pv": [
+            "1... Qg5+",
+            "2. Kf1"
+          ]
+        },
+        {
+          "algorithm": "Alpha-Beta + Ordering",
+          "depth": 2,
+          "side_to_move": "Black",
+          "best_move": "Qg5+",
+          "best_move_uci": "d5g5",
+          "score": 20,
+          "nodes": 90,
+          "leaves": 61,
+          "cutoffs": 25,
+          "time_ms": 4.71,
+          "pv": [
+            "1... Qg5+",
+            "2. Kf1"
+          ]
+        },
+        {
+          "algorithm": "MiniMax",
+          "depth": 3,
+          "side_to_move": "Black",
+          "best_move": "Qxd4",
+          "best_move_uci": "d5d4",
+          "score": -248,
+          "nodes": 12720,
+          "leaves": 12212,
+          "cutoffs": 0,
+          "time_ms": 546.77,
+          "pv": [
+            "1... Qxd4",
+            "2. Kh1",
+            "Qxf2"
+          ]
+        },
+        {
+          "algorithm": "Alpha-Beta",
+          "depth": 3,
+          "side_to_move": "Black",
+          "best_move": "Qxd4",
+          "best_move_uci": "d5d4",
+          "score": -248,
+          "nodes": 3624,
+          "leaves": 3407,
+          "cutoffs": 152,
+          "time_ms": 156.04,
+          "pv": [
+            "1... Qxd4",
+            "2. Kh1",
+            "Qxf2"
+          ]
+        },
+        {
+          "algorithm": "Alpha-Beta + Ordering",
+          "depth": 3,
+          "side_to_move": "Black",
+          "best_move": "Qxd4",
+          "best_move_uci": "d5d4",
+          "score": -248,
+          "nodes": 692,
+          "leaves": 588,
+          "cutoffs": 60,
+          "time_ms": 32.91,
+          "pv": [
+            "1... Qxd4",
+            "2. Kh1",
+            "Qxf2"
+          ]
+        },
+        {
+          "algorithm": "MiniMax",
+          "depth": 4,
+          "side_to_move": "Black",
+          "best_move": "Qxd4",
+          "best_move_uci": "d5d4",
+          "score": -93,
+          "nodes": 289748,
+          "leaves": 277028,
+          "cutoffs": 0,
+          "time_ms": 12130.23,
+          "pv": [
+            "1... Qxd4",
+            "2. Kg1",
+            "Qa1+",
+            "3. Kh2"
+          ]
+        },
+        {
+          "algorithm": "Alpha-Beta",
+          "depth": 4,
+          "side_to_move": "Black",
+          "best_move": "Qxd4",
+          "best_move_uci": "d5d4",
+          "score": -93,
+          "nodes": 16028,
+          "leaves": 13109,
+          "cutoffs": 2497,
+          "time_ms": 649.51,
+          "pv": [
+            "1... Qxd4",
+            "2. Kg1",
+            "Qa1+",
+            "3. Kh2"
+          ]
+        },
+        {
+          "algorithm": "Alpha-Beta + Ordering",
+          "depth": 4,
+          "side_to_move": "Black",
+          "best_move": "Qxd4",
+          "best_move_uci": "d5d4",
+          "score": -93,
+          "nodes": 1904,
+          "leaves": 1110,
+          "cutoffs": 686,
+          "time_ms": 116.39,
+          "pv": [
+            "1... Qxd4",
+            "2. Kg1",
+            "Qa1+",
+            "3. Kh2"
+          ]
+        }
+      ]
+    }
+  }
+}
